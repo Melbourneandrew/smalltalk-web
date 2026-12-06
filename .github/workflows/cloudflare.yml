@@ -1,0 +1,17 @@
+name: Verify static port
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:port
+      - run: npm run build
+      - run: npx --yes wrangler@4.161.0 deploy --dry-run --no-autoconfig
