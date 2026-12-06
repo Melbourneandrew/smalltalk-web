@@ -1,0 +1,23 @@
+name: Verify static port
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        # This static app uses browser WebGPU, not the native Node CUDA runtime.
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run check:port
+      - run: npm run build
+      - run: npx --yes wrangler@4.161.0 deploy --dry-run --no-autoconfig

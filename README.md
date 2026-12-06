@@ -58,3 +58,9 @@ published. The application runs its models in the browser.
 The browser worker uses Transformers.js 3.8.1 for native Float16Array support
 in Chrome's WebGPU implementation. The postbuild script keeps the previous
 Hetzner asset URLs available for bookmarked links and cached HTML.
+
+The postbuild runs in Node with Effect's file system service. It validates the
+three expected outputs before copying any aliases. Effect is a build dependency
+and does not run in the browser. Use `npm run check:port` for strict typing,
+lint, formatting and filesystem integration tests. See the
+[version-matched Effect source](https://github.com/Effect-TS/effect/tree/b16fde22dd9ade441a56c0b05006b171cf3a31a8/packages/effect).
