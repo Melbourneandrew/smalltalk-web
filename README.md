@@ -54,3 +54,7 @@ export default tseslint.config({
 Run `npm ci` and `npm run build` from the verified main revision, then run
 `npx wrangler@4.161.0 deploy --no-autoconfig`. Only files under dist/ are
 published. The application runs its models in the browser.
+
+The browser worker uses Transformers.js 3.8.1 for native Float16Array support
+in Chrome's WebGPU implementation. The postbuild script keeps the previous
+Hetzner asset URLs available for bookmarked links and cached HTML.
