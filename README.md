@@ -48,3 +48,9 @@ export default tseslint.config({
   },
 })
 ```
+
+## Deploy to Cloudflare
+
+Run `npm ci` and `npm run build` from the verified main revision, then run
+`npx wrangler@4.161.0 deploy --no-autoconfig`. Only files under dist/ are
+published. The application runs its models in the browser.
